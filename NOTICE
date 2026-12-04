@@ -1,0 +1,16 @@
+This repository's code is MIT licensed (see LICENSE).
+
+Third-party model
+-----------------
+The Franka FR3 robot description used by the simulation is NOT included in this
+repository. On first use it is downloaded from MuJoCo Menagerie
+
+    https://github.com/google-deepmind/mujoco_menagerie/tree/526cc497b73413ecd990200b926be9357c6e6b26/franka_fr3
+
+which is licensed under the Apache License 2.0 (a copy is downloaded alongside the
+model as LICENSE). Menagerie derived the model from Franka Robotics'
+franka_description. At load time this project replaces the model's position
+actuators with torque motors and sets a 1 ms timestep; the downloaded files are
+not modified.
+
+The rendered images and GIFs in docs/media/ show that model.

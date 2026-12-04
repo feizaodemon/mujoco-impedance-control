@@ -1,0 +1,144 @@
+{
+  "note": "MuJoCo simulation of the menagerie FR3 model, 1 kHz, not real-robot data.",
+  "settings": {
+    "duration_s": 11.0,
+    "period_s": 4.0,
+    "push_N": 15.0,
+    "push_window_s": [
+      5.0,
+      6.5
+    ],
+    "impedance_stiffness_N_per_m": 800.0,
+    "metrics_exclude": "first 1 s (ramp-in) and push window + 1 s"
+  },
+  "runs": {
+    "eight / impedance": {
+      "rms_pos_err_mm": 1.02,
+      "max_pos_err_mm": 1.51,
+      "rms_rot_err_deg": 0.212,
+      "max_abs_tau_Nm": [
+        3.8,
+        29.2,
+        3.8,
+        22.2,
+        1.6,
+        2.2,
+        0.4
+      ],
+      "saturated_fraction": 0.0,
+      "push_deflection_mm": 18.47
+    },
+    "eight / impedance (no friction comp.)": {
+      "rms_pos_err_mm": 10.41,
+      "max_pos_err_mm": 15.73,
+      "rms_rot_err_deg": 1.541,
+      "max_abs_tau_Nm": [
+        3.7,
+        30.7,
+        3.7,
+        21.7,
+        1.5,
+        2.2,
+        0.4
+      ],
+      "saturated_fraction": 0.0,
+      "push_deflection_mm": 10.88
+    },
+    "eight / impedance (50% friction comp.)": {
+      "rms_pos_err_mm": 6.3,
+      "max_pos_err_mm": 9.04,
+      "rms_rot_err_deg": 0.945,
+      "max_abs_tau_Nm": [
+        3.7,
+        30.1,
+        3.8,
+        21.9,
+        1.3,
+        2.2,
+        0.4
+      ],
+      "saturated_fraction": 0.0,
+      "push_deflection_mm": 15.04
+    },
+    "eight / DLS-IK + computed torque": {
+      "rms_pos_err_mm": 1.21,
+      "max_pos_err_mm": 1.63,
+      "rms_rot_err_deg": 0.786,
+      "max_abs_tau_Nm": [
+        3.9,
+        29.2,
+        3.7,
+        22.3,
+        1.1,
+        2.3,
+        0.4
+      ],
+      "saturated_fraction": 0.0,
+      "push_deflection_mm": 1.53
+    },
+    "circle / impedance": {
+      "rms_pos_err_mm": 1.09,
+      "max_pos_err_mm": 1.62,
+      "rms_rot_err_deg": 0.198,
+      "max_abs_tau_Nm": [
+        4.8,
+        31.1,
+        4.1,
+        21.5,
+        1.6,
+        2.2,
+        0.4
+      ],
+      "saturated_fraction": 0.0,
+      "push_deflection_mm": 17.91
+    },
+    "circle / impedance (no friction comp.)": {
+      "rms_pos_err_mm": 13.09,
+      "max_pos_err_mm": 19.32,
+      "rms_rot_err_deg": 1.833,
+      "max_abs_tau_Nm": [
+        2.7,
+        32.4,
+        2.4,
+        21.5,
+        1.6,
+        2.2,
+        0.4
+      ],
+      "saturated_fraction": 0.0,
+      "push_deflection_mm": 20.01
+    },
+    "circle / impedance (50% friction comp.)": {
+      "rms_pos_err_mm": 7.37,
+      "max_pos_err_mm": 11.11,
+      "rms_rot_err_deg": 1.072,
+      "max_abs_tau_Nm": [
+        3.9,
+        31.7,
+        3.4,
+        21.5,
+        1.6,
+        2.2,
+        0.4
+      ],
+      "saturated_fraction": 0.0,
+      "push_deflection_mm": 18.95
+    },
+    "circle / DLS-IK + computed torque": {
+      "rms_pos_err_mm": 1.17,
+      "max_pos_err_mm": 1.78,
+      "rms_rot_err_deg": 0.908,
+      "max_abs_tau_Nm": [
+        4.3,
+        31.6,
+        3.0,
+        21.7,
+        1.6,
+        2.2,
+        0.4
+      ],
+      "saturated_fraction": 0.0,
+      "push_deflection_mm": 2.71
+    }
+  }
+}
