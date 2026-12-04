@@ -1,0 +1,49 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  lint:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install "ruff>=0.5"
+      - run: ruff check .
+      - run: ruff format --check .
+
+  test:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - python: "3.10"
+            mujoco: "mujoco==3.3.4" # oldest supported MuJoCo
+          - python: "3.12"
+            mujoco: "mujoco"
+          - python: "3.13"
+            mujoco: "mujoco"
+    env:
+      MJIC_MODEL_DIR: ${{ github.workspace }}/.model-cache/franka_fr3
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python }}
+          cache: pip
+      - name: Cache FR3 model (mujoco_menagerie, pinned commit)
+        uses: actions/cache@v4
+        with:
+          path: .model-cache
+          key: fr3-${{ hashFiles('src/mujoco_impedance/model.py') }}
+      - run: pip install -e ".[dev]" "${{ matrix.mujoco }}"
+      - run: pytest -q
